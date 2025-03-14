@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  isRegionalAlly     Boolean          @default(false)
+  coordinates        Json?
+  symptomsTime       DateTime?
+  individualCasesIds String[]         @default([]) @db.ObjectId
+  NearbyHistory      NearbyHistory[]
+  IndividualCases    IndividualCase[] @relation("user_case")
+}
+
+model NearbyHistory {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId   String   @db.ObjectId
+  User     User     @relation(fields: [userId], references: [id])
+  time     DateTime @default(now())
+  distance Float
+}
+
+model City {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  cityId          String         @unique
+  continentCode   String
+  countryCode     String
+  subdivisionCode String
+  country         String
+  subdivision     String
+  city            String
+  locality        String
+  DayStatistic    DayStatistic[]
+}
+
+model DayStatistic {
+  id                    String           @id @default(auto()) @map("_id") @db.ObjectId
+  statId                String
+  cityId                String           @db.ObjectId
+  City                  City             @relation(fields: [cityId], references: [id])
+  emergencyByHour       Json             @default("{}")
+  receiversByHour       Json             @default("{}")
+  emergencyCount        Int
+  helpMeCount           Int
+  date                  DateTime
+  otherEmergenciesCount Int
+  individualCases       IndividualCase[]
+}
+
+model IndividualCase {
+  id                 String       @id @default(auto()) @map("_id") @db.ObjectId
+  date               DateTime
+  isHelpMe           Boolean
+  userId             String       @db.ObjectId
+  User               User         @relation("user_case", fields: [userId], references: [id])
+  audioUrl           String?
+  receiversIds       String[]     @db.ObjectId
+  dayStatisticStatId String       @db.ObjectId
+  DayStatistic       DayStatistic @relation(fields: [dayStatisticStatId], references: [id])
+  extras             Json?
+}

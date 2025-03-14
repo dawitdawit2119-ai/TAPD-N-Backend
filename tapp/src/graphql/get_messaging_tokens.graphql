@@ -1,0 +1,5 @@
+query GetMessagingTokens ($userIds: [ID!]) {
+  users(only: $userIds) {
+    messagingToken
+  }
+}

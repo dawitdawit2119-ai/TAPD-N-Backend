@@ -1,0 +1,5 @@
+mutation SaveNotification($data: NewNotificationInput!) {
+    saveNotification(data: $data){
+        id
+    }
+}

@@ -1,0 +1,7 @@
+query GetNearbyUsersSuperAttrs($userIds: [ID!]!){
+  users(only: $userIds){
+    uid
+    isDirector
+    isOfficer
+  }
+}

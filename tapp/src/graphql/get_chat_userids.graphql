@@ -1,0 +1,5 @@
+query GetChatUserIds($chatId: ID!) {
+  chat(chatId: $chatId){
+    userIds
+  }
+}

@@ -1,0 +1,5 @@
+{
+    "directory": ["./src/modules/"],
+    "exclude": ["__mock__", "__mocks__", ".spec.ts", "data/"],
+    "delete": true
+}

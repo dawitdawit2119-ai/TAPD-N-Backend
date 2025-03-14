@@ -1,0 +1,5 @@
+query GetPostUser($postId: ID!) {
+  post(postId: $postId){
+    userId
+  }
+}

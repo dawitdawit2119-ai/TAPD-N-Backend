@@ -1,0 +1,24 @@
+overwrite: true
+schema:
+  - "${CENTRAL_SERVER_ENDPOINT}"
+generates:
+  src/generated/graphql.ts:
+    documents: 'src/**/*.graphql'
+    config:
+      scalars:
+        DateTime: GraphQLDateTime # Al generar, cambiar este dato a Date en los Scalars
+        Upload: GraphQLUpload # Al generar, cambiar este dato a FileUpload en los Scalars e importarlo
+        JSONObject: GraphQLJSONObject # Al generar, cambiar este dato a any en los Scalars
+    plugins:
+      - typescript-operations
+      - typescript-document-nodes
+      - typescript-type-graphql
+      - add:
+            content: [
+              "import { GraphQLUpload } from 'graphql-upload';",
+              "import { GraphQLJSONObject } from 'graphql-type-json';",
+              "import { GraphQLDateTime } from '../utils';"
+            ]
+  ./graphql.schema.json:
+    plugins:
+      - "introspection"

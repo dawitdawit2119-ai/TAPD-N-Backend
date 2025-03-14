@@ -1,0 +1,8 @@
+query GetNotificationTranslation($locale : Locales!, $title: ID!, $desc: ID!){
+  title: translation(id: $title, locale: $locale){
+      translation
+  }
+  body: translation(id: $desc, locale: $locale){
+      translation
+  }
+}

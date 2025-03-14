@@ -1,0 +1,8 @@
+query GetUserNotificationInfo($userId: ID!) {
+  user(id: $userId) {
+    name
+    language
+    phone
+    trustList
+  }
+}

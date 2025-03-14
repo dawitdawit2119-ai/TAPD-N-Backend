@@ -1,0 +1,5 @@
+query GetUniversalUsers{
+    universalUsers{
+        uid
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "directory": ["./src/modules/"],
+    "include": [".link.ts"],
+    "name": "links",
+    "delete": true
+}

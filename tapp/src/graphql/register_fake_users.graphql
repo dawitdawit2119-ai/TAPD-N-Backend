@@ -1,0 +1,7 @@
+mutation RegisterFakeUsers($data: AddUserInput!) {
+  registerUser(
+    data: $data
+  ) {
+    email
+  }
+}

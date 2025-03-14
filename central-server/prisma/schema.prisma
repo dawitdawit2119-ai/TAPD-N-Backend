@@ -1,0 +1,186 @@
+// This is your Prisma schema file,
+// learn more about it in the docs https//pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  uid                     String           @id @default(auto()) @map("_id") @db.ObjectId
+  email                   String           @unique
+  username                String?
+  name                    String?
+  lastName                String?
+  language                String?
+  maritalStatus           String?
+  messagingToken          String?
+  sexualPreference        String?
+  profilePictureId        String?          @db.ObjectId
+  hobby                   String?
+  birthday                DateTime?
+  description             String?
+  gender                  String?
+  phone                   String?
+  occupation              String?
+  trustListIds            String[]         @default([]) @db.ObjectId
+  blockedIds              String[]         @default([]) @db.ObjectId
+  isOfficer               Boolean          @default(false)
+  isDirector              Boolean          @default(false)
+  feedChannel             Int              @default(1)
+  followingIds            String[]         @default([]) @db.ObjectId
+  isProfilePictureEnabled Boolean          @default(false)
+  verified                Boolean          @default(false)
+  universal               Boolean          @default(false)
+  role                    AuthRole         @default(CUSTOMER)
+  MessagingToken          MessagingToken[]
+  Post                    Post[]
+  Comment                 Comment[]
+  ChatMessage             ChatMessage[]
+  Notification            Notification[]   @relation("owner_relation")
+  NotificationSent        Notification[]   @relation("from_relation")
+  Review                  Review[]
+  ReportsReceived         Report[]         @relation("report_belongs_to")
+  ReportsSent             Report[]         @relation("report_from")
+  ApiKey                  ApiKey[]
+}
+
+model Post {
+  postId        String    @id @default(auto()) @map("_id") @db.ObjectId
+  date          DateTime  @default(now())
+  dislikes      String[]  @default([]) @db.ObjectId
+  likes         String[]  @default([]) @db.ObjectId
+  message       String
+  contentIds    String[]  @default([]) @db.ObjectId
+  userId        String    @db.ObjectId
+  User          User?      @relation(fields: [userId], references: [uid])
+  coordinates   Json?
+  Comment       Comment[]
+  isStream      Boolean   @default(false)
+  streamingID   String?
+  userToken     String?
+  isStreamLive  Boolean?  @default(false)
+
+
+  @@index([coordinates], name: "2dsphere")
+}
+
+model Review {
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String @db.ObjectId
+  createdBy String @db.ObjectId
+  User      User   @relation(fields: [userId], references: [uid])
+  subject   String
+  message   String
+}
+
+model Comment {
+  commentId String   @id @default(auto()) @map("_id") @db.ObjectId
+  date      DateTime
+  dislikes  String[] @default([]) @db.ObjectId
+  likes     String[] @default([]) @db.ObjectId
+  message   String
+  userId    String   @db.ObjectId
+  postId    String?  @db.ObjectId
+  User      User     @relation(fields: [userId], references: [uid])
+  Post      Post?    @relation(fields: [postId], references: [postId])
+  username  String
+}
+
+model Chat {
+  chatId          String        @id @default(auto()) @map("_id") @db.ObjectId
+  userIds         String[]      @db.ObjectId
+  lastMessageDate DateTime?
+  ChatMessage     ChatMessage[]
+}
+
+model ChatMessage {
+  messageId  String   @id @default(auto()) @map("_id") @db.ObjectId
+  chatId     String   @db.ObjectId
+  userId     String   @db.ObjectId
+  Chat       Chat     @relation(fields: [chatId], references: [chatId])
+  User       User     @relation(fields: [userId], references: [uid])
+  message    String
+  date       DateTime
+  contentIds String[] @default([]) @db.ObjectId
+}
+
+model MessagingToken {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  token     String   @unique
+  userId    String   @db.ObjectId
+  app       Apps
+  User      User     @relation(fields: [userId], references: [uid])
+  createdAt DateTime @default(now())
+}
+
+model FileData {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  url         String
+  contentType String
+}
+
+model Report {
+  reportId    String            @id @default(auto()) @map("_id") @db.ObjectId
+  refId       String?
+  type        ReportReferences?
+  belongsToId String?           @db.ObjectId
+  BelongsTo   User?             @relation(name: "report_belongs_to", fields: [belongsToId], references: [uid])
+  fromId      String?           @db.ObjectId
+  From        User?             @relation(name: "report_from", fields: [fromId], references: [uid])
+  reason      String
+}
+
+model Notification {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String   @db.ObjectId
+  from             String?  @db.ObjectId
+  User             User     @relation("owner_relation", fields: [userId], references: [uid])
+  From             User?    @relation("from_relation", fields: [from], references: [uid])
+  notificationType String?
+  msg              String
+  title            String
+  date             DateTime @default(now())
+  extras           Json?
+}
+
+model BugReport {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  description String
+  pictureIds  String[] @default([]) @db.ObjectId
+  app         Apps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum AuthRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum Apps {
+  TAPP
+  PETMATCH
+  FUSHA
+  ANTIVID
+  TAPP_MARKET
+}
+
+enum ReportReferences {
+  user
+  post
+  comment
+}
+
+model ApiKey {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique
+  userId    String   @db.ObjectId
+  User      User     @relation(fields: [userId], references: [uid])
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+}
