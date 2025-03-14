@@ -14,18 +14,10 @@
     "declaration": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "lib": [
-      "ES2020"
-    ],
+    "lib": ["ES2020", "dom"],
     "esModuleInterop": true,
     "allowJs": true
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.js"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts",
-    "node_modules"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.js"],
+  "exclude": ["src/**/*.spec.ts", "node_modules"]
 }
