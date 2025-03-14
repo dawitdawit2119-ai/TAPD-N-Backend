@@ -97,4 +97,35 @@ export class PostResolver {
 
     return response;
   }
+
+  //public endpoint for cloud recording callback
+  async handleRecordingCallback(
+    @Arg("app_id") appId: number,
+    @Arg("task_id") taskId: string,
+    @Arg("room_id") roomId: string,
+    @Arg("event_type") eventType: number,
+    @Arg("message") message: string,
+    @Arg("nonce") nonce: string,
+    @Arg("timestamp") timestamp: string,
+    @Arg("signature") signature: string,
+    @Arg("sequence") sequence: number,
+    @Arg("detail", { nullable: true }) detail?: any
+  ) {
+    // Log all incoming data
+    console.log("Recording Callback Received:", {
+      appId,
+      taskId,
+      roomId,
+      eventType,
+      message,
+      nonce,
+      timestamp,
+      signature,
+      sequence,
+      detail,
+    });
+
+    // Return success status
+    return { success: true };
+  }
 }
