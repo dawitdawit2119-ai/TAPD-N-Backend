@@ -1,24 +1,23 @@
 FROM node:20.10.0-alpine AS build
 
-WORKDIR /app/tapp-rest
+WORKDIR /app
 
-COPY ./tapp-rest/package*.json ./
-COPY ./tapp-rest/pnpm-lock.yaml ./
+COPY ./package*.json ./
 
 RUN npm install -g pnpm
 RUN pnpm install
 
-COPY ./tapp-rest/. .
+COPY ./. .
 
 RUN npm run build
 
 FROM node:20.10.0-alpine
 
-WORKDIR /app/tapp-rest
+WORKDIR /app
 
-COPY --from=build /app/tapp-rest/build ./build
-COPY --from=build /app/tapp-rest/node_modules ./node_modules
-COPY --from=build /app/tapp-rest/package*.json ./
+COPY --from=build /app/build ./build
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/package*.json ./
 
 EXPOSE 5003
 
