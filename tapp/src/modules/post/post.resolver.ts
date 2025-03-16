@@ -97,16 +97,4 @@ export class PostResolver {
 
     return response;
   }
-
-  //public endpoint for cloud recording callback
-  async handleRecordingCallback(@Arg("body", () => String) body: string) {
-    // Parse the JSON body
-    const data = JSON.parse(body);
-
-    // Log all incoming data
-    console.log("Recording Callback Received:", data);
-
-    // Return success status
-    return { success: true };
-  }
 }

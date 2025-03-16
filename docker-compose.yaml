@@ -27,3 +27,12 @@ services:
       - NODE_ENV=development
       - CENTRAL_SERVER_ENDPOINT=https://central-server.social-standard.net/graphql
       - DATABASE_URL=mongodb+srv://tappapp:JQDKjPCnflGjt3Xy@tappapp.nu2tuqq.mongodb.net/tapp?retryWrites=true&w=majority&appName=TappApp
+
+  tapp-rest:
+    build:
+      context: ./tapp-rest
+      dockerfile: Dockerfile
+    ports:
+      - 5003:5003
+    environment:
+      - PORT=5003

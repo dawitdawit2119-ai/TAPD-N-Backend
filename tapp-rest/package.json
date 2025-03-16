@@ -1,0 +1,47 @@
+{
+  "name": "tapp-rest",
+  "version": "1.0.0",
+  "main": "./build/server.js",
+  "scripts": {
+    "start": "cross-env NODE_ENV=prod node --enable-source-maps ./build/server.js",
+    "build": "tsc --build --force",
+    "lint": "eslint . --ext .ts",
+    "format": "eslint . --ext .ts --fix",
+    "dev": "cross-env NODE_ENV=dev nodemon ./src/server.ts",
+    "build-run": "npm run build && npm start"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.19.2",
+    "express-validator": "^7.2.1",
+    "module-alias": "^2.2.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.10",
+    "@typescript-eslint/eslint-plugin": "^8.26.0",
+    "@typescript-eslint/parser": "^8.26.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.3",
+    "nodemon": "^3.1.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2"
+  },
+  "_moduleAliases": {
+    "@libs": "build/libs/",
+    "@enums": "build/enums/",
+    "@types": "build/types/",
+    "@helpers": "build/helpers/",
+    "@config": "build/config/"
+  },
+  "engines": {
+    "node": "20.11.0"
+  }
+}
