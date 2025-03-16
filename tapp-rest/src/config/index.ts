@@ -9,12 +9,4 @@ const Config = {
   ENV: process.env['ENV'] ?? 'dev',
 };
 
-function getEnvVar(enVar: string): string {
-  return process.env[enVar] ?? throwMissing(enVar);
-}
-
-function throwMissing(evnVar: string): never {
-  throw new Error('Missing environment variable: ' + evnVar);
-}
-
 export {Config};
