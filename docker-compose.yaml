@@ -35,3 +35,4 @@ services:
       - 5003:5003
     environment:
       - PORT=5003
+      - DB_URL=mongodb+srv://tappapp:JQDKjPCnflGjt3Xy@tappapp.nu2tuqq.mongodb.net/tapp?retryWrites=true&w=majority&appName=TappApp
