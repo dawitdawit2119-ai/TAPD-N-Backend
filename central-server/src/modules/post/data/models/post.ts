@@ -35,11 +35,13 @@ export class Post implements PostClass {
   isStreamLive: boolean;
 
   @Field((type) => String, { nullable: true })
+  recordingUrl: string;
+
+  @Field((type) => String, { nullable: true })
   userToken: string;
 
   @Field((type) => String, { nullable: true })
   streamingID: string;
-
 }
 
 @ObjectType({
