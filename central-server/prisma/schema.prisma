@@ -50,21 +50,21 @@ model User {
 }
 
 model Post {
-  postId        String    @id @default(auto()) @map("_id") @db.ObjectId
-  date          DateTime  @default(now())
-  dislikes      String[]  @default([]) @db.ObjectId
-  likes         String[]  @default([]) @db.ObjectId
-  message       String
-  contentIds    String[]  @default([]) @db.ObjectId
-  userId        String    @db.ObjectId
-  User          User?      @relation(fields: [userId], references: [uid])
-  coordinates   Json?
-  Comment       Comment[]
-  isStream      Boolean   @default(false)
-  streamingID   String?
-  userToken     String?
-  isStreamLive  Boolean?  @default(false)
-
+  postId       String    @id @default(auto()) @map("_id") @db.ObjectId
+  date         DateTime  @default(now())
+  dislikes     String[]  @default([]) @db.ObjectId
+  likes        String[]  @default([]) @db.ObjectId
+  message      String
+  contentIds   String[]  @default([]) @db.ObjectId
+  userId       String    @db.ObjectId
+  User         User?     @relation(fields: [userId], references: [uid])
+  coordinates  Json?
+  Comment      Comment[]
+  isStream     Boolean   @default(false)
+  streamingID  String?
+  userToken    String?
+  isStreamLive Boolean?  @default(false)
+  recordingUrl String?
 
   @@index([coordinates], name: "2dsphere")
 }

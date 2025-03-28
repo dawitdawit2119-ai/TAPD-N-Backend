@@ -942,6 +942,9 @@ export class Post {
   @TypeGraphQL.Field((type) => Boolean)
   isStream!: Scalars["Boolean"];
 
+  @TypeGraphQL.Field((type) => String, { nullable: true })
+  recordingUrl?: Maybe<Scalars["String"]>;
+
   @TypeGraphQL.Field((type) => [String])
   likes!: Array<Scalars["String"]>;
 
