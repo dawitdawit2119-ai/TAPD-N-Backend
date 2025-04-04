@@ -64,20 +64,21 @@ export async function stopStream(data: any) {
   if (post['taskID']) {
     const response: any = await ZegoStopStream(post['taskID']);
     console.log('Recording stopped: ', post['taskID']);
+
+    //check recording status after 30 seconds
+    setTimeout(async () => {
+      const response: any = await ZegoGetRecording(post['taskID']);
+      if (response?.Data?.RecordFiles?.at(0)?.FileUrl) {
+        const recordingUrl = response?.Data?.RecordFiles?.at(0)?.FileUrl;
+        console.log('Recording available: ', recordingUrl);
+        await mongoose.connection.db
+          .collection('Post')
+          .updateOne({streamingID: roomID}, {$set: {recordingUrl}});
+      }
+    }, 30000);
+
     return response;
   }
-
-  //check recording status after 30 seconds
-  setTimeout(async () => {
-    const response: any = await ZegoGetRecording(post['taskID']);
-    if (response?.Data?.RecordFiles?.at(0)?.FileUrl) {
-      const recordingUrl = response?.Data?.RecordFiles?.at(0)?.FileUrl;
-      console.log('Recording available: ', recordingUrl);
-      await mongoose.connection.db
-        .collection('Post')
-        .updateOne({streamingID: roomID}, {$set: {recordingUrl}});
-    }
-  }, 30000);
 
   return null;
 }
