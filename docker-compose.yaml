@@ -36,3 +36,9 @@ services:
     environment:
       - PORT=5003
       - DB_URL=mongodb+srv://tappapp:JQDKjPCnflGjt3Xy@tappapp.nu2tuqq.mongodb.net/tapp?retryWrites=true&w=majority&appName=TappApp
+      - AWS_ACCESS_KEY_ID="AKIA2RP6H5KLDWQCXPPW"
+      - AWS_ACCESS_KEY_SECRET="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"
+      - AWS_REGION="us-east-2"
+      - AWS_BUCKET="tapdn"
+      - ZEGO_APP_ID="127840469"
+      - ZEGO_APP_SECRET="b15c11f3fd4b73c9e02e453107f281b4"
