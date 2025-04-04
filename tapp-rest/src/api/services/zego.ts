@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import {
   startStream as ZegoStartStream,
   stopStream as ZegoStopStream,
+  getRecording as ZegoGetRecording,
 } from '@libs';
 
 export async function startStream(data: any) {
@@ -65,6 +66,18 @@ export async function stopStream(data: any) {
     console.log('Recording stopped: ', post['taskID']);
     return response;
   }
+
+  //check recording status after 30 seconds
+  setTimeout(async () => {
+    const response: any = await ZegoGetRecording(post['taskID']);
+    if (response?.Data?.RecordFiles?.at(0)?.FileUrl) {
+      const recordingUrl = response?.Data?.RecordFiles?.at(0)?.FileUrl;
+      console.log('Recording available: ', recordingUrl);
+      await mongoose.connection.db
+        .collection('Post')
+        .updateOne({streamingID: roomID}, {$set: {recordingUrl}});
+    }
+  }, 30000);
 
   return null;
 }

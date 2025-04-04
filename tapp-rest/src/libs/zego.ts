@@ -97,3 +97,27 @@ export const stopStream = async (taskID: string) => {
     throw error;
   }
 };
+
+export const getRecording = async (taskID: string) => {
+  try {
+    const {signature, signatureNonce, timeStamp} = createSignature();
+    const queryParams = {
+      Action: 'DescribeRecordStatus',
+      AppId: Config.ZEGO.APP_ID,
+      Signature: signature,
+      SignatureNonce: signatureNonce,
+      SignatureVersion: '2.0',
+      Timestamp: timeStamp.toString(),
+      IsTest: '1',
+    };
+    const searchParams = new URLSearchParams(queryParams).toString();
+    const body = {
+      TaskId: taskID,
+    };
+    const response = await zegoApi.post(`?${searchParams}`, body);
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
