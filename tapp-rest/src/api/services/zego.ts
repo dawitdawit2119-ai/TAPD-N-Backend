@@ -5,6 +5,10 @@ import {
   getRecording as ZegoGetRecording,
 } from '@libs';
 
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function startStream(data: any) {
   const roomID = data?.room_id;
 
@@ -20,13 +24,14 @@ export async function startStream(data: any) {
 
   console.log('Marking stream as live in DB');
 
-  await mongoose.connection.db.collection('Post').updateOne(
-    {streamingID: roomID},
-    {$set: {isStreamLive: true, taskID: null, recordingUrl: null}},
-    {
-      upsert: true,
-    },
-  );
+  await wait(2000); //wait for 2 seconds to ensure DB is updated before starting stream
+
+  await mongoose.connection.db
+    .collection('Post')
+    .updateOne(
+      {streamingID: roomID},
+      {$set: {isStreamLive: true, taskID: null, recordingUrl: null}},
+    );
 
   const response: any = await ZegoStartStream(roomID);
 
@@ -38,7 +43,6 @@ export async function startStream(data: any) {
       .updateOne(
         {streamingID: roomID},
         {$set: {taskID: response?.Data?.TaskId}},
-        {upsert: true},
       );
 
     console.log('Task ID saved to DB', taskIDResponse);
