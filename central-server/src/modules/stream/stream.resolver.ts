@@ -7,6 +7,7 @@ import { SocialStandardContext } from "../../data/models/social_standard_context
 import { NewPostInput } from "../post/data/inputs/new_post_input";
 import { EndStreamInput } from "./data/inputs/end_stream_input";
 import { NotificationRepository } from "../notification/data/repositories/notification.repository";
+import { PrismaClient, Prisma } from "@prisma/client";
 
 @ResolverService(Post)
 export class StremResolver {
@@ -54,15 +55,22 @@ export class StremResolver {
         data.userId,
         10_000
       );
-      console.log("users", users?.length);
-      const userIds = users.map((it) => it.id);
-      console.log("userIds", userIds);
+
+      const userIds = users.map((it) => it.id).filter((id) => id != userId);
+
+      if (userIds.length === 0) return post;
+
+      const user = await PrismaClient().user.findUnique({
+        where: { _id: userId },
+      });
+
+      if (!user) return post;
 
       await this.notificationRepository.send(
         {
           from: userId,
           title: "New Stream",
-          msg: data.streamingID,
+          msg: `${user.name} ${user.lastName} has started a stream`,
           notificationType: "NEW_STREAM",
           extras: {
             streamId: post.postId,
