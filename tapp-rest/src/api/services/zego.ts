@@ -66,7 +66,12 @@ export async function stopStream(data: any) {
     console.log('Recording stopped: ', post['taskID']);
 
     //check recording status after 30 seconds
-    setTimeout(async () => {
+    const checkRecording = async (attempts: number) => {
+      if (attempts <= 0) {
+        console.log('Recording not available after multiple attempts');
+        return;
+      }
+
       const response: any = await ZegoGetRecording(post['taskID']);
       if (response?.Data?.RecordFiles?.at(0)?.FileUrl) {
         const recordingUrl = response?.Data?.RecordFiles?.at(0)?.FileUrl;
@@ -74,8 +79,13 @@ export async function stopStream(data: any) {
         await mongoose.connection.db
           .collection('Post')
           .updateOne({streamingID: roomID}, {$set: {recordingUrl}});
+      } else {
+        console.log('Recording not available yet, retrying...');
+        setTimeout(() => checkRecording(attempts - 1), 30000);
       }
-    }, 30000);
+    };
+
+    checkRecording(4); // Check every 30 seconds, up to 4 attempts (2 minutes)
 
     return response;
   }
