@@ -29,13 +29,14 @@ export async function startStream(data: any) {
   console.log('ZEGO START RESPONSE: ', JSON.stringify(response, null, 2));
 
   if (response && response?.Data?.TaskId) {
-    await mongoose.connection.db
+    const taskIDResponse = await mongoose.connection.db
       .collection('Post')
       .updateOne(
         {streamingID: roomID},
         {$set: {taskID: response?.Data?.TaskId}},
       );
 
+    console.log('Task ID saved to DB', taskIDResponse);
     console.log('Recording started', response?.Data?.TaskId);
   }
 
