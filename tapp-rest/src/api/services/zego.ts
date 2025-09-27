@@ -22,7 +22,10 @@ export async function startStream(data: any) {
 
   await mongoose.connection.db
     .collection('Post')
-    .updateOne({streamingID: roomID}, {$set: {isStreamLive: true}});
+    .updateOne(
+      {streamingID: roomID},
+      {$set: {isStreamLive: true, taskID: null, recordingUrl: null}},
+    );
 
   const response: any = await ZegoStartStream(roomID);
 
