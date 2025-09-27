@@ -14,8 +14,11 @@ export async function startStream(data: any) {
   const uuidRegex =
     /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
   if (!uuidRegex.test(roomID)) {
+    console.log('Invalid room ID format');
     throw new Error('Invalid room ID');
   }
+
+  console.log('Marking stream as live in DB');
 
   await mongoose.connection.db
     .collection('Post')
