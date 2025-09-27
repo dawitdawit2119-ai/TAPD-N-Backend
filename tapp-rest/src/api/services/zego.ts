@@ -23,6 +23,8 @@ export async function startStream(data: any) {
 
   const response: any = await ZegoStartStream(roomID);
 
+  console.log('ZEGO START RESPONSE: ', JSON.stringify(response, null, 2));
+
   if (response && response?.Data?.TaskId) {
     await mongoose.connection.db
       .collection('Post')
