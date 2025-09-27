@@ -60,7 +60,7 @@ export class StremResolver {
 
       if (userIds.length === 0) return post;
 
-      const user = await PrismaClient().user.findUnique({
+      const user = await new PrismaClient().user.findUnique({
         where: { _id: userId },
       });
 
