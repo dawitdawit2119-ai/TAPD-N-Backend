@@ -70,7 +70,7 @@ export class StremResolver {
         {
           from: userId,
           title: "New Stream",
-          msg: `${user.name} ${user.lastName} has started a stream`,
+          msg: `${user.username} has started a stream`,
           notificationType: "NEW_STREAM",
           extras: {
             streamId: post.postId,
