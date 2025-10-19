@@ -7,12 +7,14 @@ export class FileRepository {
 
   async attachProfilePicture(userId: string, data: Prisma.FileDataCreateInput) {
     try {
+      console.log("Updating profile pic for user: ", userId);
       return this.prisma.fileData
         .create({
           data,
         })
-        .then((res) => {
-          this.prisma.user.update({
+        .then(async (res) => {
+          console.log("File data created: ", res);
+          await this.prisma.user.update({
             where: {
               uid: userId,
             },
@@ -20,6 +22,7 @@ export class FileRepository {
               profilePictureId: res.id,
             },
           });
+          console.log("Profile pic id updated");
           return res;
         });
     } catch (e) {
