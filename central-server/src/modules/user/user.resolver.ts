@@ -16,7 +16,7 @@ import {
   Int,
 } from "type-graphql";
 //import assert = require("assert");  -- comment by dev/d01
-import assert from 'assert';
+import assert from "assert";
 import { saveBase64File, saveFile } from "../../lib/google_cloud/storage_utils";
 import { User } from "./data/models/user";
 import { GetUserPostArgs } from "../post/data/args/get_user_posts_args";
@@ -54,7 +54,7 @@ export class UserResolver {
     private chatRepository: ChatRepository,
     private notificationRepository: NotificationRepository,
     private reviewRepository: ReviewRepository
-  ) { }
+  ) {}
 
   @Authorized()
   @Query((returns) => User, { nullable: false })
@@ -158,7 +158,7 @@ export class UserResolver {
 
     if (data.messagingToken) {
       await this.messagingTokenRepository.add(user.uid, {
-        app: 'TAPP',
+        app: "TAPP",
         //context.app,
         token: data.messagingToken,
       });
@@ -245,6 +245,8 @@ export class UserResolver {
         `users/${context.auth.uid}`
       );
 
+      console.log({ file });
+
       await this.fileRepository.attachProfilePicture(context.auth.uid, file);
 
       delete data.profilePictureBase64;
@@ -262,7 +264,6 @@ export class UserResolver {
         token: data.messagingToken,
         app: context.app,
       });
-
 
       delete data.messagingToken;
     }
@@ -386,4 +387,3 @@ export class UserResolver {
     return user.followingIds.length;
   }
 }
-
