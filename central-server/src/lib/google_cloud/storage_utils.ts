@@ -4,8 +4,8 @@ import randomstring from "randomstring";
 import { FileData } from "../../data/models/file_data";
 // import path = require("path");
 // import admin = require("firebase-admin");
-import path from 'path';
-import admin from 'firebase-admin';
+import path from "path";
+import admin from "firebase-admin";
 import { Base64Content } from "../../data/models/base64_content";
 import { ADMIN_CREDENTIALS } from "../../constants";
 
@@ -20,6 +20,8 @@ export async function generateSignedUrl(filePath: string) {
       action: "read",
       expires: Date.now() + 1000 * 60 * 24 * 365 * 50, // 50 años
     });
+
+  console.log({ url });
 
   return url;
 }
@@ -56,6 +58,7 @@ export async function saveFile(
         });
       });
     } catch (e) {
+      console.log({ e });
       reject(e);
     }
   });
@@ -97,6 +100,7 @@ export async function saveBase64File(
           });
         });
     } catch (e) {
+      console.log({ e });
       reject(e);
     }
   });
