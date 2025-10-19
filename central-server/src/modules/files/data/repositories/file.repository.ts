@@ -6,21 +6,26 @@ export class FileRepository {
   constructor(private prisma: PrismaClient) {}
 
   async attachProfilePicture(userId: string, data: Prisma.FileDataCreateInput) {
-    return this.prisma.fileData
-      .create({
-        data,
-      })
-      .then((res) => {
-        this.prisma.user.update({
-          where: {
-            uid: userId,
-          },
-          data: {
-            profilePictureId: res.id,
-          },
+    try {
+      return this.prisma.fileData
+        .create({
+          data,
+        })
+        .then((res) => {
+          this.prisma.user.update({
+            where: {
+              uid: userId,
+            },
+            data: {
+              profilePictureId: res.id,
+            },
+          });
+          return res;
         });
-        return res;
-      });
+    } catch (e) {
+      console.log("Error attaching profile picture:", e);
+      throw e;
+    }
   }
 
   addMany(data: Prisma.FileDataCreateInput[]) {
