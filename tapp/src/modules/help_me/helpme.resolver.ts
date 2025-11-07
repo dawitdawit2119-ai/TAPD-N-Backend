@@ -49,7 +49,7 @@ export class HelpMeResolver {
     const users = await this.userRepository.near(
       new GeoPoint(latitude, longitude),
       context.auth.uid,
-      10000 //10 kilometers
+      1500 //1.5 kilometers
     );
 
     const nearbyUsers = users.map<NearbyData & { user: User }>((it) => ({
