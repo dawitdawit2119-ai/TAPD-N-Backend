@@ -90,6 +90,10 @@ export class HelpMeResolver {
 
     const sendUsersId: string[] = [];
 
+    nearbyUsersData.users.forEach((nearbyUser: any) => {
+      sendUsersId.push(nearbyUser.uid);
+    });
+
     // nearbyUsersData.users.forEach((nearbyUser: any) => {
     //   const isSendToUserHeroEnable =
     //     ((nearbyUser.isOfficer ?? false) || (nearbyUser.isDirector ?? false)) &&
@@ -124,8 +128,8 @@ export class HelpMeResolver {
     // });
 
     // const isSendToTrustListEnable =
-    //   alertReach === HelpMeAlertReach.ALL ||
-    //   alertReach === HelpMeAlertReach.TRUST_LIST;
+    // alertReach === HelpMeAlertReach.ALL ||
+    // alertReach === HelpMeAlertReach.TRUST_LIST;
 
     // if (isSendToTrustListEnable) {
     //   globalUser.user?.trustList?.forEach((userUid: string) => {
