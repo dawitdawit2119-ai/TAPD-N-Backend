@@ -90,50 +90,50 @@ export class HelpMeResolver {
 
     const sendUsersId: string[] = [];
 
-    nearbyUsersData.users.forEach((nearbyUser: any) => {
-      const isSendToUserHeroEnable =
-        ((nearbyUser.isOfficer ?? false) || (nearbyUser.isDirector ?? false)) &&
-        (alertReach === HelpMeAlertReach.ALL ||
-          alertReach === HelpMeAlertReach.AUTHORITIES);
-      const isSendToNearbyUsersEnable =
-        !(
-          (nearbyUser.isOfficer ?? false) ||
-          (nearbyUser.isDirector ?? false)
-        ) &&
-        (alertReach === HelpMeAlertReach.ALL ||
-          alertReach === HelpMeAlertReach.NEARBY_USERS);
+    // nearbyUsersData.users.forEach((nearbyUser: any) => {
+    //   const isSendToUserHeroEnable =
+    //     ((nearbyUser.isOfficer ?? false) || (nearbyUser.isDirector ?? false)) &&
+    //     (alertReach === HelpMeAlertReach.ALL ||
+    //       alertReach === HelpMeAlertReach.AUTHORITIES);
+    //   const isSendToNearbyUsersEnable =
+    //     !(
+    //       (nearbyUser.isOfficer ?? false) ||
+    //       (nearbyUser.isDirector ?? false)
+    //     ) &&
+    //     (alertReach === HelpMeAlertReach.ALL ||
+    //       alertReach === HelpMeAlertReach.NEARBY_USERS);
 
-      const maxRadius = isSendToUserHeroEnable
-        ? 10000
-        : isSendToNearbyUsersEnable
-        ? 500
-        : 0;
-      const minRadius = isSendToUserHeroEnable ? 0 : 15;
-      const nearbyUserData = nearbyUsers.find(
-        (val) => nearbyUser.uid === val.userId
-      );
+    // const maxRadius = isSendToUserHeroEnable
+    //   ? 10000
+    //   : isSendToNearbyUsersEnable
+    //   ? 500
+    //   : 0;
+    //   const minRadius = isSendToUserHeroEnable ? 0 : 15;
+    //   const nearbyUserData = nearbyUsers.find(
+    //     (val) => nearbyUser.uid === val.userId
+    //   );
 
-      if (
-        nearbyUserData.distance <= maxRadius &&
-        nearbyUserData.distance >= minRadius &&
-        !sendUsersId.includes(nearbyUser.uid) &&
-        nearbyUserData.userId !== context.auth.uid
-      ) {
-        sendUsersId.push(nearbyUser.uid);
-      }
-    });
+    //   if (
+    //     nearbyUserData.distance <= maxRadius &&
+    //     nearbyUserData.distance >= minRadius &&
+    //     !sendUsersId.includes(nearbyUser.uid) &&
+    //     nearbyUserData.userId !== context.auth.uid
+    //   ) {
+    //     sendUsersId.push(nearbyUser.uid);
+    //   }
+    // });
 
-    const isSendToTrustListEnable =
-      alertReach === HelpMeAlertReach.ALL ||
-      alertReach === HelpMeAlertReach.TRUST_LIST;
+    // const isSendToTrustListEnable =
+    //   alertReach === HelpMeAlertReach.ALL ||
+    //   alertReach === HelpMeAlertReach.TRUST_LIST;
 
-    if (isSendToTrustListEnable) {
-      globalUser.user?.trustList?.forEach((userUid: string) => {
-        if (!sendUsersId.includes(userUid) && userUid !== context.auth.uid) {
-          sendUsersId.push(userUid);
-        }
-      });
-    }
+    // if (isSendToTrustListEnable) {
+    //   globalUser.user?.trustList?.forEach((userUid: string) => {
+    //     if (!sendUsersId.includes(userUid) && userUid !== context.auth.uid) {
+    //       sendUsersId.push(userUid);
+    //     }
+    //   });
+    // }
 
     const extras = {
       latitude,
