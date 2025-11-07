@@ -86,6 +86,8 @@ export class HelpMeResolver {
       SYSTEM_ACCESS_HEADERS
     );
 
+    console.log({ nearbyUsersData });
+
     const sendUsersId: string[] = [];
 
     nearbyUsersData.users.forEach((nearbyUser: any) => {
@@ -139,6 +141,8 @@ export class HelpMeResolver {
       phone: globalUser.user.phone,
       alertType: alertType,
     };
+
+    console.log({ sendUsersId });
 
     await this.notificationRepository.send(
       {
