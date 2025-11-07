@@ -86,12 +86,14 @@ export class HelpMeResolver {
       SYSTEM_ACCESS_HEADERS
     );
 
-    console.log({ nearbyUsersData });
+    console.log(JSON.stringify(nearbyUsersData, null, 2));
 
     const sendUsersId: string[] = [];
 
     nearbyUsersData.users.forEach((nearbyUser: any) => {
-      sendUsersId.push(nearbyUser.uid);
+      if (nearbyUser.uid !== context.auth.uid) {
+        sendUsersId.push(nearbyUser.uid);
+      }
     });
 
     // nearbyUsersData.users.forEach((nearbyUser: any) => {
